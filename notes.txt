@@ -1,0 +1,15 @@
+
+* Let's Build Pipeline Parallelism from Scratch
+* https://www.youtube.com/watch?v=D5F8kp_azzw
+* https://kiankyars.github.io/micropp/outline.html
+
+* torchrun(): 
+    - Creates a copy of the code for each GPU/CPU.
+    - Each device runs it's private copy of the code.
+    - The model is sharded across each processor.
+    - When moving to a GPU or other device, the models and tensors must be moved.
+    - 
+    - > uv run torchrun --nproc-per-node=4 src\main.py
+    - Had to make several changes to the pytorch code to fix Windows issues:
+        - use_libuv=False,     ### Added by BM on 7/13/2026
+    - 
